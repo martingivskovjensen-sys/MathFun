@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathFun – Learn Math the Fun Way!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>MathFun <span aria-hidden="true">🧮✨</span></h1>
+      <p>Learn Math the Fun Way!</p>
+    </header>
+
+    <section class="card" id="start-screen" aria-live="polite">
+      <h2>Ready to play?</h2>
+      <p>Answer 10 quick questions before the time runs out.</p>
+
+      <div class="difficulty">
+        <label for="difficulty">Difficulty:</label>
+        <select id="difficulty" aria-label="Select difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+
+      <button class="primary" id="start-btn">Start Quiz</button>
+    </section>
+
+    <section class="card hidden" id="quiz-screen" aria-live="polite">
+      <div class="status">
+        <div class="score">Score: <span id="score">0</span></div>
+        <div class="timer" id="timer">10s</div>
+      </div>
+
+      <div class="progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="question-box">
+        <div class="question" id="question">What is 7 × 8 ?</div>
+      </div>
+
+      <form id="answer-form" autocomplete="off">
+        <input
+          type="number"
+          id="answer"
+          placeholder="Type your answer"
+          inputmode="numeric"
+          required
+        />
+        <button class="primary" type="submit">Submit Answer</button>
+      </form>
+
+      <div class="feedback" id="feedback">Let's go!</div>
+    </section>
+
+    <section class="card hidden" id="end-screen" aria-live="polite">
+      <h2>Great job!</h2>
+      <p class="final-score">Your Score: <span id="final-score">0</span> / 10</p>
+      <button class="primary" id="play-again">Play Again</button>
+    </section>
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
